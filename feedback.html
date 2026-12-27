@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback do teste fechado — Brand.io</title>
+<meta name="description" content="Formulário de feedback dos testadores do Brand.io no teste fechado (Google Play).">
+<!--
+  Fonte deste arquivo: lancamento/form-feedback.html (repo brand-io).
+  Publicado em https://acrissaff.github.io/brand-io-legal/feedback.html por
+  scripts/publicar-form-feedback.py. Envia para a Edge Function `feedback-alpha`
+  (grava em public.feedback_alpha e os prints no bucket privado feedback-prints).
+-->
+<style>
+:root{--fg:#09090B;--muted:#475569;--border:#E4E4E7;--accent:#EC4899;--bg:#FAFAFA;--card:#FFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(120deg,#18181B,#3B1D2E 55%,#EC4899);color:#fff;padding:26px 0 20px}
+header .marca{font-weight:800;letter-spacing:-.02em;font-size:20px}
+header p{margin:6px 0 0;color:#F5D0FE;font-size:13px}
+main{padding:26px 20px 56px}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:#27272A}
+.meta{color:var(--muted);font-size:13px}
+form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 18px 22px;margin:20px 0 0}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px}
+label:first-of-type{margin-top:0}
+.obrig{color:var(--accent)}
+.opc{color:var(--muted);font-weight:400}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:#fff;color:var(--fg);font-family:inherit}
+textarea{min-height:86px;resize:vertical;line-height:1.5}
+input[type=text]:focus,input[type=email]:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#475569 50%),linear-gradient(135deg,#475569 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}
+.ajuda{display:block;color:var(--muted);font-size:13px;margin:4px 0 0;font-weight:400}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:14px;padding:0;margin:18px 0 6px}
+.notas{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.notas label{position:relative;margin:0;cursor:pointer;font-weight:600}
+.notas input{position:absolute;opacity:0;width:1px;height:1px}
+.notas span{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;font-weight:600;font-size:15px;background:#fff}
+.notas input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.notas input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+input[type=file]{display:block;width:100%;padding:10px;border:1px dashed #A1A1AA;border-radius:10px;font-size:14px;background:#fff;font-family:inherit}
+.prints{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.prints figure{margin:0;position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#F4F4F5}
+.prints img{display:block;width:100%;height:84px;object-fit:cover}
+.prints button{position:absolute;top:4px;right:4px;display:flex;align-items:center;justify-content:center;margin:0;width:26px;height:26px;padding:0;border-radius:50%;background:#111;color:#fff;font-size:13px;line-height:1;border:0;cursor:pointer}
+.checa{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;line-height:1.5;margin:18px 0 0;cursor:pointer}
+.checa input{margin:3px 0 0;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.checa a{color:#BE185D}
+button{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:15px 18px;font-size:16px;font-weight:800;margin-top:20px;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.6;cursor:default}
+.aviso{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.erro{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.ok{background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D;border-radius:16px;padding:20px;margin:20px 0 0}
+.ok h2{color:#14532D}
+.ok a{color:#166534}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--border);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head><body>
+<header><div class="wrap">
+  <span class="marca">Brand.io</span>
+  <p>Feedback do teste fechado (alpha) · Google Play · Android</p>
+</div></header>
+<main class="wrap">
+  <h1>Conte como foi sua experiência</h1>
+  <p class="lead">Você está testando o Brand.io no teste fechado. São 6 perguntas rápidas (uns 5 minutos) que me ajudam a decidir o que corrigir antes do lançamento. Pode ser sincero(a): críticas ajudam mais do que elogios.</p>
+
+  <form id="form" action="#" method="post" enctype="multipart/form-data">
+    <label for="nome">Seu nome <span class="obrig">*</span></label>
+    <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Como você quer ser chamado(a)">
+
+    <label for="email">E-mail do Google do teste <span class="obrig">*</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@gmail.com">
+    <span class="ajuda">O mesmo e-mail que você usou para entrar no app.</span>
+
+    <label for="entendeu">1. Em uma frase, o que o Brand.io faz? <span class="obrig">*</span></label>
+    <textarea id="entendeu" name="entendeu" required maxlength="2000" placeholder="Ex.: crio artes para o meu negócio mantendo as cores e o logo da marca."></textarea>
+
+    <label for="travou">2. Onde você travou (ou quase travou) para criar a primeira arte? <span class="obrig">*</span></label>
+    <textarea id="travou" name="travou" required maxlength="2000" placeholder="Se não travou em nada, escreva “não travei”."></textarea>
+
+    <fieldset>
+      <legend>3. A arte saiu com a cara da sua marca? Dê uma nota de 0 a 10 <span class="obrig">*</span></legend>
+      <div class="notas" role="radiogroup" aria-label="Nota de 0 a 10">
+        <label><input type="radio" name="nota" value="0" required><span>0</span></label>
+        <label><input type="radio" name="nota" value="1"><span>1</span></label>
+        <label><input type="radio" name="nota" value="2"><span>2</span></label>
+        <label><input type="radio" name="nota" value="3"><span>3</span></label>
+        <label><input type="radio" name="nota" value="4"><span>4</span></label>
+        <label><input type="radio" name="nota" value="5"><span>5</span></label>
+        <label><input type="radio" name="nota" value="6"><span>6</span></label>
+        <label><input type="radio" name="nota" value="7"><span>7</span></label>
+        <label><input type="radio" name="nota" value="8"><span>8</span></label>
+        <label><input type="radio" name="nota" value="9"><span>9</span></label>
+        <label><input type="radio" name="nota" value="10"><span>10</span></label>
+      </div>
+      <label for="nota_porque">Por quê? O que ficou bom e o que não ficou <span class="obrig">*</span></label>
+      <textarea id="nota_porque" name="nota_porque" required maxlength="2000" placeholder="Ex.: as cores ficaram certas, mas a fonte ficou diferente da minha."></textarea>
+    </fieldset>
+
+    <label for="salvou">4. Você conseguiu salvar e compartilhar a arte? <span class="obrig">*</span></label>
+    <select id="salvou" name="salvou" required>
+      <option value="">Escolha uma opção</option>
+      <option value="salvou_compartilhou">Sim: salvei e compartilhei, funcionou</option>
+      <option value="salvou_nao_compartilhou">Salvei, mas não compartilhei</option>
+      <option value="nao_conseguiu_salvar">Não consegui salvar</option>
+      <option value="nao_tentou">Ainda não tentei</option>
+    </select>
+
+    <label for="esperava">5. O que você esperava encontrar e não encontrou? <span class="obrig">*</span></label>
+    <textarea id="esperava" name="esperava" required maxlength="2000" placeholder="Se estava tudo o que esperava, escreva “nada”."></textarea>
+
+    <label for="pagaria">6. Você pagaria por isso? Quanto por mês? <span class="obrig">*</span></label>
+    <textarea id="pagaria" name="pagaria" required maxlength="2000" placeholder="Ex.: sim, até R$ 30 por mês — ou não pagaria."></textarea>
+
+    <label for="extra">Mais alguma coisa que eu deveria saber? <span class="opc">(opcional)</span></label>
+    <textarea id="extra" name="extra" maxlength="2000" placeholder="Ideias, elogios, reclamações, algo que quebrou…"></textarea>
+
+    <label for="prints">Quer mostrar? Anexe prints <span class="opc">(opcional — até 3)</span></label>
+    <input id="prints" name="print" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <span class="ajuda">Print da tela, da arte ou de um erro. As imagens são reduzidas antes de enviar e ficam só comigo para avaliar o beta.</span>
+    <div id="prints-lista" class="prints" aria-live="polite"></div>
+    <div id="prints-aviso" class="aviso" hidden></div>
+
+    <label class="checa">
+      <input type="checkbox" id="aceite" name="aceite" required>
+      <span>Autorizo o Brand.io a guardar minhas respostas, nome, e-mail e prints para avaliar o teste do app. Posso pedir para apagar tudo a qualquer momento pelo e-mail <a href="mailto:privacidade@labcrissaff.com">privacidade@labcrissaff.com</a>. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. <span class="obrig">*</span></span>
+    </label>
+
+    <div class="hp" aria-hidden="true">
+      <label for="site">Deixe em branco</label>
+      <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button id="enviar" type="submit">Enviar feedback</button>
+    <div id="estado" class="erro" role="alert" aria-live="assertive" hidden></div>
+  </form>
+
+  <div id="sucesso" class="ok" tabindex="-1" hidden>
+    <h2>Feedback enviado. Muito obrigado!</h2>
+    <p id="sucesso-texto">Recebi suas respostas — isso me ajuda muito a melhorar o app antes do lançamento.</p>
+    <p class="meta">Pode fechar esta página. Se um dia quiser pedir a exclusão dos seus dados, escreva para <a href="mailto:privacidade@labcrissaff.com">privacidade@labcrissaff.com</a>.</p>
+  </div>
+
+  <footer>
+    Brand.io · Amyr Crissaff Silva · <a href="mailto:privacidade@labcrissaff.com">privacidade@labcrissaff.com</a><br>
+    <a href="index.html">Documentos legais</a> · <a href="privacidade.html">Política de Privacidade</a> · formulário de feedback v1, 26/12/2026
+  </footer>
+</main>
+<script>
+(function () {
+  var API = 'https://betxmymqrrjudjtvdeax.supabase.co/functions/v1/feedback-alpha';
+  var MAX_PRINTS = 3;
+  var MAX_LADO = 1600;
+  var t0 = performance.now();
+  var form = document.getElementById('form');
+  var botao = document.getElementById('enviar');
+  var estado = document.getElementById('estado');
+  var sucesso = document.getElementById('sucesso');
+  var entrada = document.getElementById('prints');
+  var lista = document.getElementById('prints-lista');
+  var avisoPrints = document.getElementById('prints-aviso');
+  var enviando = false;
+  var comprimindo = 0;
+  var prints = [];
+
+  var MENSAGENS = {
+    NOME: 'Escreva seu nome (pelo menos 2 letras).',
+    EMAIL: 'Confira o e-mail: ele precisa ser o mesmo que você usa no app.',
+    RESPOSTA: 'Responda todas as perguntas obrigatórias (campos com *).',
+    NOTA: 'Escolha uma nota de 0 a 10.',
+    SALVOU: 'Escolha uma das opções em “Você conseguiu salvar e compartilhar a arte?”.',
+    ACEITE: 'Marque o quadro de autorização para eu poder guardar suas respostas.',
+    PRINT_QTD: 'Mande no máximo 3 prints.',
+    PRINT_TIPO: 'Os prints precisam ser imagens (JPG, PNG ou WebP).',
+    PRINT_GRANDE: 'Um dos prints ficou grande demais (máximo 5 MB cada).',
+    RAPIDO: 'Espere um instante e toque em “Enviar feedback” de novo.',
+    GRANDE: 'As imagens somadas ficaram grandes demais. Mande menos prints e tente de novo.'
+  };
+  var PADRAO = 'Não deu para enviar agora. Verifique sua internet e tente de novo — se continuar, escreva para privacidade@labcrissaff.com.';
+
+  function mostrarErro(msg) { estado.textContent = msg; estado.hidden = false; }
+  function avisoPrint(msg) { avisoPrints.textContent = msg; avisoPrints.hidden = !msg; }
+
+  function carregarImagem(file) {
+    return new Promise(function (ok, falha) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () { URL.revokeObjectURL(url); ok(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); falha(new Error('imagem')); };
+      img.src = url;
+    });
+  }
+
+  async function reduzir(file) {
+    var img = await carregarImagem(file);
+    var escala = Math.min(1, MAX_LADO / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    var w = Math.max(1, Math.round((img.naturalWidth || 1) * escala));
+    var h = Math.max(1, Math.round((img.naturalHeight || 1) * escala));
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    var blob = await new Promise(function (ok) { canvas.toBlob(ok, 'image/jpeg', 0.85); });
+    if (!blob) throw new Error('compressao');
+    var nome = (file.name || 'print').replace(/\.[^.]+$/, '').slice(0, 80) + '.jpg';
+    return new File([blob], nome, { type: 'image/jpeg' });
+  }
+
+  function desenharPrints() {
+    while (lista.firstChild) lista.removeChild(lista.firstChild);
+    prints.forEach(function (item, i) {
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = item.url;
+      img.alt = 'Print ' + (i + 1);
+      var rem = document.createElement('button');
+      rem.type = 'button';
+      rem.setAttribute('aria-label', 'Remover print ' + (i + 1));
+      rem.textContent = '×';
+      rem.addEventListener('click', function () {
+        URL.revokeObjectURL(item.url);
+        prints.splice(i, 1);
+        desenharPrints();
+        avisoPrint('');
+      });
+      fig.appendChild(img);
+      fig.appendChild(rem);
+      lista.appendChild(fig);
+    });
+  }
+
+  entrada.addEventListener('change', async function (ev) {
+    var arquivos = Array.prototype.slice.call(ev.target.files || []);
+    ev.target.value = '';
+    if (!arquivos.length) return;
+    avisoPrint('');
+    estado.hidden = true;
+    var restantes = MAX_PRINTS - prints.length;
+    if (arquivos.length > restantes) {
+      avisoPrint('Você pode anexar no máximo ' + MAX_PRINTS + ' prints — ' + (restantes > 0 ? 'usei os ' + restantes + ' primeiros.' : 'remova algum para adicionar outro.'));
+    }
+    arquivos = arquivos.slice(0, Math.max(0, restantes));
+    for (var i = 0; i < arquivos.length; i++) {
+      var f = arquivos[i];
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) {
+        avisoPrint('Só aceito imagens JPG, PNG ou WebP.');
+        continue;
+      }
+      comprimindo++;
+      botao.disabled = true;
+      try {
+        var reduzido = await reduzir(f);
+        if (reduzido.size > 5 * 1024 * 1024) {
+          avisoPrint('Um dos prints ficou grande demais (máximo 5 MB cada).');
+        } else {
+          prints.push({ file: reduzido, url: URL.createObjectURL(reduzido) });
+          desenharPrints();
+        }
+      } catch (e) {
+        avisoPrint('Não consegui ler uma das imagens. Tente outro print.');
+      } finally {
+        comprimindo--;
+        botao.disabled = enviando || comprimindo > 0;
+      }
+    }
+  });
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (enviando) return;
+    estado.hidden = true;
+    if (comprimindo > 0) { mostrarErro('Aguarde as imagens terminarem de carregar.'); return; }
+    if (!form.reportValidity()) return;
+
+    var nota = form.querySelector('input[name="nota"]:checked');
+    var fd = new FormData();
+    fd.append('nome', document.getElementById('nome').value.trim());
+    fd.append('email', document.getElementById('email').value.trim());
+    fd.append('entendeu', document.getElementById('entendeu').value.trim());
+    fd.append('travou', document.getElementById('travou').value.trim());
+    fd.append('nota', nota ? nota.value : '');
+    fd.append('nota_porque', document.getElementById('nota_porque').value.trim());
+    fd.append('salvou', document.getElementById('salvou').value);
+    fd.append('esperava', document.getElementById('esperava').value.trim());
+    fd.append('pagaria', document.getElementById('pagaria').value.trim());
+    fd.append('extra', document.getElementById('extra').value.trim());
+    fd.append('aceite', document.getElementById('aceite').checked ? 'true' : 'false');
+    fd.append('site', document.getElementById('site').value);
+    fd.append('ms', String(Math.round(performance.now() - t0)));
+    prints.forEach(function (item) { fd.append('print', item.file, item.file.name); });
+
+    enviando = true;
+    botao.disabled = true;
+    botao.textContent = 'Enviando…';
+    var ctrl = new AbortController();
+    var limite = setTimeout(function () { ctrl.abort(); }, 40000);
+    try {
+      var resp = await fetch(API, { method: 'POST', body: fd, signal: ctrl.signal });
+      var retorno = {};
+      try { retorno = await resp.json(); } catch (e) {}
+      if (resp.ok && retorno.ok) {
+        form.hidden = true;
+        if (prints.length) {
+          document.getElementById('sucesso-texto').textContent = 'Recebi suas respostas e ' + prints.length + (prints.length > 1 ? ' prints' : ' print') + ' — isso me ajuda muito a melhorar o app antes do lançamento.';
+        }
+        sucesso.hidden = false;
+        sucesso.focus();
+        return;
+      }
+      mostrarErro(MENSAGENS[retorno.erro] || PADRAO);
+    } catch (e) {
+      mostrarErro(PADRAO);
+    } finally {
+      clearTimeout(limite);
+      enviando = false;
+      botao.disabled = false;
+      botao.textContent = 'Enviar feedback';
+    }
+  });
+})();
+</script>
+</body></html>
